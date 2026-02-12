@@ -1,0 +1,50 @@
+:root {
+  --bg: #F8F8F8;
+  --surface: #FFFFFF;
+  --dark: #222222;
+  --dark-hover: #383838;
+  --accent: #FA5D29;
+  --accent-hover: #E04D1F;
+  --blue: #49B3FC;
+  --green: #AAEEC4;
+  --text: #222222;
+  --text-muted: #A7A7A7;
+  --border: #EDEDED;
+  --border-dark: #DEDEDE;
+  --white: #FFFFFF;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: clamp(2rem, 5vw, 2.75rem);
+  --text-5xl: clamp(2.5rem, 6vw, 3.5rem);
+  --text-6xl: clamp(3rem, 8vw, 5.5rem);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 16px;
+  --radius-full: 72px;
+
+  --shadow-sm: 0 0 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 0 6px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  --transition-fast: 0.3s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.6s ease;
+}

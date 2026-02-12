@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR - Clean, minimal navigation (Resend-style)
+   ═══════════════════════════════════════════════════════════════ */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: var(--space-5) 0;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.nav--scrolled {
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--whisper);
+  padding: var(--space-4) 0;
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* ── Logo ── */
+.nav__logo {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-style: italic;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.3s;
+}
+
+.nav__logo:hover {
+  opacity: 0.7;
+}
+
+.nav__logo-pr,
+.nav__logo-mero,
+.nav__logo-ai {
+  color: var(--white);
+}
+
+/* ── Desktop Links ── */
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+@media (min-width: 1024px) {
+  .nav__links {
+    display: flex;
+  }
+}
+
+.nav__link {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--smoke);
+  transition: color 0.3s;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: var(--white);
+}
+
+.nav__link-text {
+  position: relative;
+  z-index: 1;
+}
+
+.nav__link-indicator {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-100);
+  border-radius: var(--radius-full);
+  z-index: 0;
+}
+
+/* ── CTA Button ── */
+.nav__cta {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--black);
+  background: var(--white);
+  border-radius: var(--radius-md);
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.nav__cta svg {
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.nav__cta:hover {
+  transform: translateY(-2px);
+  background: var(--cream);
+}
+
+.nav__cta:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (min-width: 1024px) {
+  .nav__cta {
+    display: flex;
+  }
+}
+
+/* ── Mobile Toggle ── */
+.nav__toggle {
+  position: relative;
+  width: 32px;
+  height: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  z-index: 1001;
+}
+
+@media (min-width: 1024px) {
+  .nav__toggle {
+    display: none;
+  }
+}
+
+.nav__toggle-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.4s var(--ease-out-expo);
+  transform-origin: center;
+}
+
+.nav__toggle--open .nav__toggle-line:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav__toggle--open .nav__toggle-line:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* ── Mobile Menu ── */
+.nav__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+}
+
+.nav__mobile {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  background: var(--graphite);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.nav__mobile-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: var(--space-24) var(--space-8) var(--space-8);
+}
+
+.nav__mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nav__mobile-link {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--whisper);
+  transition: all 0.3s;
+}
+
+.nav__mobile-link:hover {
+  padding-left: var(--space-4);
+  border-color: var(--accent-200);
+}
+
+.nav__mobile-number {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--smoke);
+}
+
+.nav__mobile-label {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-style: italic;
+  color: var(--white);
+  transition: color 0.3s;
+}
+
+.nav__mobile-link--active .nav__mobile-label {
+  color: var(--white);
+}
+
+.nav__mobile-link:hover .nav__mobile-label {
+  opacity: 0.7;
+}
+
+.nav__mobile-footer {
+  margin-top: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.nav__mobile-email {
+  font-size: var(--text-sm);
+  color: var(--smoke);
+}
+
+.nav__cta--mobile {
+  display: flex;
+  width: fit-content;
+}

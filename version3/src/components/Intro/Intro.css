@@ -1,0 +1,218 @@
+/* ═══════════════════════════════════════════════════════════════
+   INTRO ANIMATION - Dark monochrome theme
+   ═══════════════════════════════════════════════════════════════ */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Floating Orbs ── */
+.intro__orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.intro__orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 30%,
+    transparent 70%
+  );
+  filter: blur(80px);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* ── Grid Pattern ── */
+.intro__grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--ghost) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ghost) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+}
+
+/* ── Center Content ── */
+.intro__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity, filter;
+}
+
+/* ── Wordmark ── */
+.intro__wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.intro__segment {
+  display: flex;
+}
+
+.intro__letter {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.intro__letter--ai {
+  color: var(--white);
+  text-shadow: 
+    0 0 30px rgba(255, 255, 255, 0.4),
+    0 0 60px rgba(255, 255, 255, 0.2),
+    0 0 100px rgba(255, 255, 255, 0.1);
+}
+
+/* ── AI Glow ── */
+.intro__ai {
+  position: relative;
+}
+
+.intro__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  z-index: -1;
+  will-change: transform, opacity;
+}
+
+/* ── Decorative Line ── */
+.intro__line {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--white) 20%,
+    var(--white) 80%,
+    transparent
+  );
+  margin: var(--space-8) 0 var(--space-6);
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* ── Tagline ── */
+.intro__tagline {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--smoke);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  will-change: transform, opacity;
+}
+
+.intro__tagline-dot {
+  color: var(--white);
+  font-size: var(--text-lg);
+}
+
+/* ── Exit Curtains ── */
+.intro__curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--black);
+  z-index: 10;
+  will-change: transform;
+}
+
+.intro__curtain--left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.intro__curtain--right {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* ── Skip Button ── */
+.intro__skip {
+  position: absolute;
+  bottom: var(--space-8);
+  right: var(--space-8);
+  z-index: 20;
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--smoke);
+  border: 1px solid var(--ghost);
+  border-radius: var(--radius-md);
+  background: transparent;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.intro__skip:hover {
+  color: var(--white);
+  border-color: var(--smoke);
+  background: var(--whisper);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .intro__orb {
+    filter: blur(60px);
+  }
+  
+  .intro__glow {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .intro__skip {
+    bottom: var(--space-6);
+    right: var(--space-6);
+  }
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .intro__orb {
+    animation: none;
+    opacity: 0.3;
+  }
+}

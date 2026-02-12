@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════════
+   3D Greek Letter (Ψ - Psi) Container
+   ═══════════════════════════════════════════════════════════════ */
+
+.greek-letter-3d {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 500px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Glow effect behind the canvas */
+.greek-letter-3d::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(200, 255, 0, 0.15) 0%,
+    rgba(200, 255, 0, 0.05) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .greek-letter-3d {
+    width: 350px;
+    height: 450px;
+    right: 2%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .greek-letter-3d {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    height: 350px;
+    margin: var(--space-8) auto 0;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .greek-letter-3d::before {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 640px) {
+  .greek-letter-3d {
+    height: 280px;
+  }
+  
+  .greek-letter-3d::before {
+    width: 200px;
+    height: 200px;
+  }
+}
+
